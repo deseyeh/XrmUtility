@@ -1,0 +1,43 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {         
+            "label": "incrementManifest",
+            "type": "shell",
+            "command": "pac pcf version -s manifest",
+            "problemMatcher": []
+        },
+        {       
+            "label": "buildDebug",              
+            "type": "shell",            
+            "command": "${env:MSBUILD_PATH}",  // Reference the environment variable
+            "args": [     
+                "Solution\\XrmUtilitySolution.sln"  // No need to quote if path is correct
+            ],
+            "problemMatcher": [ "$msCompile"],
+            "dependsOn": [
+                "incrementManifest"
+            ]
+        },
+        {
+            "label": "buildProduction",         
+            "type": "shell",            
+            "command": "${env:MSBUILD_PATH}",  // Reference the environment variable
+            "args": [                
+                "Solution\\XrmUtilitySolution.sln", 
+                "-p:configuration=Release"
+            ],
+            "problemMatcher": "$msCompile",
+            "dependsOn": [
+                "buildDebug"
+            ]
+        },
+        {           
+            "label": "RELEASE",
+            "dependsOn": [
+                "buildProduction"
+            ],          
+            "problemMatcher": []
+        }
+    ]
+}
